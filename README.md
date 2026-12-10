@@ -4,14 +4,15 @@ A local, read only viewer for chats from WhatsApp for Mac. It runs in the browse
 computer, needs nothing but Python 3, and never sends anything over the network.
 
 Three steps: make a zip on the Mac with WhatsApp, start the app, drop the zip onto the page.
-The Mac with WhatsApp can be offline, and the app can run on that Mac or on any other computer.
+The Mac with WhatsApp can stay offline the whole time, and the app can run on that Mac or on any other computer.
 
 This is an independent project. It is not affiliated with, endorsed by or supported by
 WhatsApp or Meta. It only reads a copy of your own data.
 
 ## What you need
 
-- The Mac with WhatsApp for Mac installed and signed in.
+- The Mac where WhatsApp for Mac was used. It can be offline. Do not log out of WhatsApp on it,
+  because logging out deletes the chats from that Mac.
 - A computer to read on (Mac, Linux or Windows) with Python 3.8 or newer and a browser.
   Check with `python3 --version`. It can be the same Mac.
 - A USB drive or any other way to move one file between them, if they are different machines.
