@@ -71,6 +71,9 @@ function body(m) {
   }
 }
 
+// Group events only store a name or a person, not what happened, so label them plainly.
+const systemText = (chat, m) => `${chat.group ? "Group update" : "Update"}: ${m.text}`;
+
 function renderMessages(chat, msgs) {
   const parts = [];
   let day = null, prevSender = null, prevT = 0;
@@ -83,7 +86,7 @@ function renderMessages(chat, msgs) {
       parts.push(`<section class="day" data-month="${monthKey(m.t)}"><div class="day-label"><span>${fmtDay(m.t)}</span></div>`);
     }
     if (m.kind === "system") {
-      if (m.text) parts.push(`<p class="note" id="m${m.id}">${esc(m.text)}</p>`);
+      if (m.text) parts.push(`<p class="note" id="m${m.id}">${esc(systemText(chat, m))}</p>`);
       prevSender = null;
       continue;
     }
@@ -160,6 +163,50 @@ function settle(target, block) {
   step();
 }
 
+// Export
+const pad = (n) => String(n).padStart(2, "0");
+const stamp = (t) => { const d = new Date(t * 1000); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+
+function plainBody(m) {
+  const facts = [m.duration && fmtDur(m.duration), m.size && fmtSize(m.size)].filter(Boolean).join(", ");
+  const caption = m.title && m.kind !== "link" ? `\n${m.title}` : "";
+  switch (m.kind) {
+    case "text": case "link": return m.text || "";
+    case "deleted": return "<This message was deleted>";
+    case "location": return m.lat ? `<Location: ${m.lat.toFixed(5)}, ${m.lon.toFixed(5)}>` : "<Location>";
+    case "contact": return `<Contact: ${m.contact || "shared contact"}>`;
+    case "document": return `<Document: ${m.text || "file"}${facts ? `, ${facts}` : ""}>${caption}`;
+    default: {
+      const label = MEDIA_LABEL[m.kind] || `Unsupported message type ${m.rawType}`;
+      return `<${label}${facts ? `, ${facts}` : ""}>${caption}`;
+    }
+  }
+}
+
+function chatAsText(chat, msgs) {
+  const lines = [chat.name, `${plural(msgs.length, "message")}, exported ${stamp(Date.now() / 1000)}`, ""];
+  for (const m of msgs) {
+    if (m.kind === "system") { if (m.text) lines.push(`[${stamp(m.t)}] ${systemText(chat, m)}`); continue; }
+    if (m.kind === "other") continue;
+    const who = m.me ? "You" : chat.group ? m.from || "Unknown" : chat.name;
+    lines.push(`[${stamp(m.t)}] ${who}: ${plainBody(m)}${m.starred ? " (starred)" : ""}`);
+  }
+  return lines.join("\n") + "\n";
+}
+
+const fileName = (name, ext) => `${name.replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, " ").trim() || "chat"}.${ext}`;
+
+function exportText() {
+  const chat = state.byId.get(state.current);
+  if (!chat || !state.msgs) return;
+  const blob = new Blob([chatAsText(chat, state.msgs)], { type: "text/plain;charset=utf-8" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: fileName(chat.name, "txt") });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 async function openChat(id, messageId) {
   const chat = state.byId.get(id);
   if (!chat) return;
@@ -173,6 +220,7 @@ async function openChat(id, messageId) {
     $("scroll").innerHTML = "";
     const msgs = await (await fetch(`/api/chats/${id}/messages`)).json();
     if (state.current !== id) return;
+    state.msgs = msgs;
     renderMessages(chat, msgs);
     if (msgs.length) renderSpine(msgs);
     if (!messageId) settle(() => $("scroll").lastElementChild, "end");
@@ -346,6 +394,7 @@ async function init() {
     markMonth(btn.dataset.key);
   });
   $("scroll").addEventListener("scroll", onScroll, { passive: true });
+  $("export-btn").addEventListener("click", exportText);
   $("back").addEventListener("click", () => $("app").classList.remove("reading"));
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); }

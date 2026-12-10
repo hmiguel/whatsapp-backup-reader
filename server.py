@@ -24,6 +24,7 @@ DATA = os.path.join(ROOT, "data")
 DB = os.path.join(DATA, "ChatStorage.sqlite")
 CONTACTS_DB = os.path.join(DATA, "ContactsV2.sqlite")
 MENTION = re.compile(r"@(\d{6,})")
+JID = re.compile(r"\b(\d{6,})@(lid|s\.whatsapp\.net)\b")
 STATIC = os.path.join(ROOT, "static")
 APPLE_EPOCH = 978307200  # 2001-01-01 in Unix time
 PORT = int(os.environ.get("PORT", "8765"))
@@ -102,6 +103,7 @@ class Store:
                 if n:
                     return "@" + n.lstrip("~ ")
             return m.group(0)
+        text = JID.sub(lambda m: self.name(m.group(0)).lstrip("~ "), text)
         return MENTION.sub(sub, text)
 
     def chats(self):

@@ -65,6 +65,9 @@ files it needs in a `data/` folder inside the project and throws the rest away.
   Click a result to jump to that message.
 - The strip on the right has one bar per month, longer when more was said. Click a month to
   jump to it.
+- Click Export above a chat to download all of it as a `.txt` file, one line per message:
+  `[2026-12-09 21:41] Name: text`. Photos and other attachments appear as placeholders such as
+  `<Photo, 385 KB>`, since the files themselves are not in the backup.
 
 ## Updating later
 

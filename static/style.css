@@ -202,6 +202,13 @@ mark { background: var(--marker); color: inherit; border-radius: 2px; }
 }
 .toast[hidden] { display: none; }
 
+/* Export */
+.convo-title { flex: 1; min-width: 0; }
+.export-btn {
+  border: 1px solid var(--rule); background: var(--sheet); border-radius: 6px;
+  padding: 4px 12px; font-size: 13px; color: var(--indigo); cursor: pointer;
+}
+.export-btn:hover { border-color: var(--indigo); }
 @media (max-width: 860px) {
   .app { grid-template-columns: 1fr; }
   .spine { display: none; }
