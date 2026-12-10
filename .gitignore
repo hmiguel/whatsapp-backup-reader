@@ -1,0 +1,13 @@
+data/
+.DS_Store
+node_modules/
+__pycache__/
+import-*/
+upload-*.zip
+
+# Never commit chat data, in any form or place
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.zip
+Media/

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat archive</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="list">
+    <header class="list-head">
+      <div class="title-row">
+        <h1>Chat archive</h1>
+        <button class="import-btn" id="import-btn" title="Import a whatsapp.zip">Import zip</button>
+      </div>
+      <p class="list-meta" id="totals"></p>
+      <label class="search">
+        <span class="sr">Search chats and messages</span>
+        <input id="q" type="search" placeholder="Search chats and messages" autocomplete="off">
+      </label>
+    </header>
+    <nav id="chats" class="chats" aria-label="Chats"></nav>
+  </aside>
+
+  <main class="convo" id="convo">
+    <div class="empty" id="empty">
+      <p>Pick a chat on the left to read it, or search every message at once.</p>
+    </div>
+    <header class="convo-head" id="convo-head" hidden>
+      <button class="back" id="back" aria-label="Back to chats">Chats</button>
+      <div class="convo-title">
+        <h2 id="chat-name"></h2>
+        <p id="chat-meta"></p>
+      </div>
+    </header>
+    <div class="scroll" id="scroll" tabindex="-1"></div>
+  </main>
+
+  <nav class="spine" id="spine" aria-label="Jump to month" hidden></nav>
+</div>
+
+<section class="welcome" id="welcome" hidden>
+  <div class="welcome-inner">
+    <h1>Chat archive</h1>
+    <p class="lede">Read WhatsApp for Mac chats on this computer. Nothing leaves it.</p>
+    <label class="dropzone" id="dropzone">
+      <input type="file" id="file" accept=".zip,application/zip" class="sr">
+      <span class="dz-main">Drop whatsapp.zip here</span>
+      <span class="dz-sub">or click to choose it</span>
+    </label>
+    <p class="status" id="welcome-status" role="status"></p>
+    <h2>Making the zip on the Mac with WhatsApp</h2>
+    <ol>
+      <li>Quit WhatsApp on that Mac.</li>
+      <li>Open Terminal and paste this. It saves <code>whatsapp.zip</code> to the Desktop.
+        <pre id="zip-cmd">cd "$HOME/Library/Group Containers/group.net.whatsapp.WhatsApp.shared" &&
+zip -r "$HOME/Desktop/whatsapp.zip" ChatStorage.sqlite* ContactsV2.sqlite* Media/Profile</pre>
+        <button class="copy" id="copy-cmd">Copy command</button>
+      </li>
+      <li>If Terminal says "Operation not permitted", turn on Full Disk Access for Terminal in
+        System Settings, Privacy &amp; Security, then reopen it and try again.</li>
+      <li>Bring the zip here and drop it above.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="drop-overlay" id="drop-overlay" hidden>
+  <div><b>Drop the zip to import it</b><span>This replaces the chats shown now</span></div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>
