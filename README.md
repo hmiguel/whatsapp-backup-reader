@@ -74,6 +74,12 @@ files it needs in a `data/` folder inside the project and throws the rest away.
 Make a fresh zip (step 1), then drop it anywhere on the open app, or use the Import zip button
 above the chat list. It replaces the chats shown now.
 
+## Full history from an iPhone backup
+
+The Mac only receives about the last year of messages. To get the full history of every chat,
+make a local iPhone backup with Finder and turn it into a zip: see
+[Full chat history from an iPhone backup](docs/iphone-backup.md).
+
 ## Privacy
 
 - `data/` holds the full chat history. Git ignores it, along with any `.sqlite` or `.zip` file,
