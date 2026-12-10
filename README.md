@@ -6,6 +6,9 @@ computer, needs nothing but Python 3, and never sends anything over the network.
 Three steps: make a zip on the Mac with WhatsApp, start the app, drop the zip onto the page.
 The Mac with WhatsApp can be offline, and the app can run on that Mac or on any other computer.
 
+This is an independent project. It is not affiliated with, endorsed by or supported by
+WhatsApp or Meta. It only reads a copy of your own data.
+
 ## What you need
 
 - The Mac with WhatsApp for Mac installed and signed in.
